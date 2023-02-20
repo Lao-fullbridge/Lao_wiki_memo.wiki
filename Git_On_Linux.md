@@ -153,6 +153,17 @@ git commit 命令的-a选项可将所有被修改或者已删除的且已经被g
 
 看一下远程仓库，我们的代码已经上传到GitHub远程仓库了。
 
+### 一般使用范例
+---
+```echo "# Textbook" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:Lao-fullbridge/Textbook.git
+git push -u origin main
+```
+
 
 ## 4、git常用操作
 （1）克隆项目
@@ -220,4 +231,11 @@ branch命令不会将我们带入分支，只是创建一个新分支，如果�
 如果我们想删除分支，使用-d标识。
 
 `git branch -d test`
+
+### 添加分支的使用范例
+---
+```git branch -m Branchname
+git remote add url
+git push -u origin Branchname
+```
 
