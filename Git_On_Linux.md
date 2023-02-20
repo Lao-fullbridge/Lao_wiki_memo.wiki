@@ -125,7 +125,11 @@ ssh-keygen -t rsa -C "你的邮箱"
 
 （2）设置远程仓库
 #shortname是自己起的仓库名，url是GitHub地址
-`git remote add shortname url`
+`git remote add origin url`
+
+如果提交错误url，通过
+
+`git remote rm origin` 清除仓库
 
 （3）然后添加新文件
 `git add .`
