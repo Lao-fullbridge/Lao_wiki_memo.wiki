@@ -1,2 +1,3 @@
 # The program of Chirp-sine system_Identification
-This is a private repository for my research
+There are two private repositories for myself research.
+One for the MATLAB, another for the python.
