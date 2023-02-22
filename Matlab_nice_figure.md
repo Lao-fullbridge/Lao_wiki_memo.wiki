@@ -54,6 +54,12 @@ pfig.LegendLoc = 'best';
 ```
 <img width="561" alt="image" src="https://user-images.githubusercontent.com/125642743/220036885-228aff8e-4064-4b76-94da-0c93db7a5948.png">
 
+# Tools needed to export .pdf and .eps
+**For `expfig('plot/step','-pdf','-emf','-png');`**
+Need to download the **_[gs950w64.exe](	  https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs950/gs950w64.exe)_**
+
+
+
 
 
 
