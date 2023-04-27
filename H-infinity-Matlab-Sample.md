@@ -3,7 +3,8 @@ This example loosely follows the Mathworks shipping example by the same name.
 
 
 ## Quarter-Car Suspension Model
-```clear
+```
+clear
 % Physical parameters
 mb = 300; %kg
 mw = 60; %kg
@@ -29,7 +30,8 @@ ActNom.OutputName = 'fs';
 ```
 
 ## Design Setup
-```% Weights
+```
+% Weights
 Wroad = ss(0.07); 
 Wroad.u ='d'; 
 Wroad.y ='r';
@@ -48,7 +50,8 @@ Wab.u = 'ab'; Wab.y = 'e2';
 ```
 
 ## Connect the parts together into a single open loop model (car, actuator, weights)
-```sdmeas = sumblk('y1 = sd');
+```
+sdmeas = sumblk('y1 = sd');
 abmeas = sumblk('y2 = ab');
 ICinputs = {'d';'u'};
 ICoutputs = ['e1';'e2';'e3';'y1';'y2'};
