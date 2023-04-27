@@ -29,4 +29,31 @@ ActNom.OutputName = 'fs';
 ```
 
 ## Design Setup
+```% Weights
+Wroad = ss(0.07); 
+Wroad.u ='d'; 
+Wroad.y ='r';
+Wact = 0.8*tf([1 50],[1 500]); 
+Wact.u =  'u'; 
+Wact.y = 'e1';
+HandlingTarget = 0.04 * tf([1/8 1],[1/80 1]);
+ComfortTarget = 0.4 * tf([1/0.45 1],[1/150 1]);
+
+% Three design points
+beta = reshape([0.01 0.5 0.99],[1 1 3]);
+Wsd = beta / HandlingTarget;
+Wsd.u = 'sd'; Wsd.y = 'e3';
+Wab = (1-beta) / ComfortTarget;
+Wab.u = 'ab'; Wab.y = 'e2';
+```
+
+## Connect the parts together into a single open loop model (car, actuator, weights)
+```sdmeas = sumblk('y1 = sd');
+abmeas = sumblk('y2 = ab');
+ICinputs = {'d';'u'};
+ICoutputs = ['e1';'e2';'e3';'y1';'y2'};
+qcaric = connect(qcar(2:3,:), ActNom, Wroad, Wact, Wab, Wsd, ...
+                sdmeas, abmeas, ICinputs, ICoutputs);
+```
+
 
