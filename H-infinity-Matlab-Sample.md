@@ -82,3 +82,37 @@ CL = connect(qcar,ActNom,K,'r',{'xb';'sd';'ab'});
 ## Time-Domain Evaluation
 
 To further evaluate the three designs, perform time-domain simulations using a road disturbance signal r(t) representing a road bump of height 5 cm
+
+
+
+```
+% Road disturbance
+t = 0:0.0025:1;
+roaddist = zeros(size(t));
+roaddist(1:101) = 0.025*(1-cos(8*pi*t(1:101)));
+
+% Simulate
+p1 = lsim(qcar(:,1),roaddist,t); % Open loop
+y1 = lsim(CL(1:3,1,1),roaddist,t); % Comfort
+y2 = lsim(CL(1:3,1,2),roaddist,t); % Balanced
+y3 = lsim(CL(1:3,1,3),roaddist,t); % Handling
+
+% Plot results
+plot(t,p1(:,1),'b',t,y1(:,1),'r.',t,y2(:,1),'m.',t,y3(:,1),'k,',t,roaddist,'g')
+title('Body travel'), ylabel( 'x_b (m)')
+legend( 'Open-loop', 'Comfort', 'Balanced', 'Handling', 'Road Disturbance',' location', 'NorthEast')
+```
+
+## Uncertain Actuator Model
+
+Add uncertainty to the nominal actuator dynamics
+
+```
+Wunc = makeweight(0.80,15,3);
+unc = ultidyn('unc',[1 1],'SampleStateDim',5);
+ActUnc = ActNom*(1 + Wunc*unc);
+ActUnc.InputName ='u';
+ActUnc.OutputName = 'fs';
+```
+
+## Rebuild open loop model with uncertain actuator
