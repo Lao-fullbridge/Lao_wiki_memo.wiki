@@ -71,3 +71,14 @@ for i=1:3
     [K(:,:,i),~,gamma(i)] = hinfsyn(qcaric(:,:,i),nmeas,ncont);
 end
 ```
+
+## Build the closed loop system
+
+```
+K.u = {'sd','ab}; K.y = 'u';
+CL = connect(qcar,ActNom,K,'r',{'xb';'sd';'ab'});
+```
+
+## Time-Domain Evaluation
+
+To further evaluate the three designs, perform time-domain simulations using a road disturbance signal r(t) representing a road bump of height 5 cm
