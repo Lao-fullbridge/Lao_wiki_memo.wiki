@@ -61,3 +61,13 @@ qcaric = connect(qcar(2:3,:), ActNom, Wroad, Wact, Wab, Wsd, ...
 
 ## Nominal H-infinity Design
 Use `hinfsyn` to compute an $H_{\infty}$. controller for each value of the blending factor $\beta$. 
+
+```
+ncont = 1; % one control signal, u
+nmeas = 2; % two measurement siqnals，sd and ab
+K = ss(zeros(ncont,nmeas,3));
+gamma = zeros(3,1);
+for i=1:3
+    [K(:,:,i),~,gamma(i)] = hinfsyn(qcaric(:,:,i),nmeas,ncont);
+end
+```
