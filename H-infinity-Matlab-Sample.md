@@ -59,4 +59,7 @@ qcaric = connect(qcar(2:3,:), ActNom, Wroad, Wact, Wab, Wsd, ...
                 sdmeas, abmeas, ICinputs, ICoutputs);
 ```
 
+## Nominal H-infinity Design
+Use $hinfsyn$ to compute an $H_\inf$. controller for each value of the blending factor $\beta$.
+
 
