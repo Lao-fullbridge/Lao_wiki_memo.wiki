@@ -60,4 +60,4 @@ qcaric = connect(qcar(2:3,:), ActNom, Wroad, Wact, Wab, Wsd, ...
 ```
 
 ## Nominal H-infinity Design
-Use `hinfsyn` to compute an $$H_{\infty}$$. controller for each value of the blending factor $$\beta$$. 
+Use `hinfsyn` to compute an $H_{\infty}$. controller for each value of the blending factor $\beta$. 
